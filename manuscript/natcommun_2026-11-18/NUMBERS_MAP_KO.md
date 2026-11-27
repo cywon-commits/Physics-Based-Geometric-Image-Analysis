@@ -119,3 +119,53 @@
 | 세포(BBBC038/StarDist, 테스트 50장): 표 수치 전부 | cells/t60_cells.csv, t60_cells_cfg.json (t60_cells.py) | 본문 Fig. 8, SI Table 3 |
 | 조정된 비교 방법: σ=0.5, 최소 10 px (훈련 447장) | cells/t60_cells_cfg.json | 본문, Methods |
 | 차수: 150장 모두 정수(5e-8); 디지털 χ와 일치 68–76%; 4/8 연결 χ 불일치 28%(이진) | cells/t60b, t60c, t60d | SI |
+
+## rev15 (과학 검토 대응)
+| 수치 | 출처 | 위치 |
+|---|---|---|
+| 고립 픽셀: h=2에서 첫 갱신 H_s=2−4·0.409=+0.36, 두 번째 갱신에 제거; h=1.5는 첫 갱신 | 직접 계산 (generate_field) | 본문 부호 규칙 절, SI (i) |
+| 수렴 감사: 2D(h=1.5) 6/210 마스크(≤54 사이트, |Δs|≤0.12), h=2·1% 37/210; 3D 0/168, 면적 변화 ≤1.2e-5 | review/t61_cycles.csv, t61b | 본문, SI Limits |
+| 세포 이진: 43/50장 진동 사이트(평균 93, 최대 1385), 계수 오차 15.4/15.3/15.3% (N=30/31/200) | review/t61b_cells_counts.csv | SI |
+| 세포 연속: 48/50장(최대 19,743 사이트, |Δs|≤1.86, 중앙 |f|=0.20), 계수 오차 17.0/17.4/18.1%, 7장 계수 변화 | review/t61c_cells_cont.csv | 본문, SI |
+| 선택 절차: 2D 46 조합, 3D 13 조합; 3D 가우스 곡률 법칙 훈련 0.41% 대 선택 0.36% | data/t21–t26 결과 파일, t24 재실행 | 본문 Methods, SI |
+
+## rev16 (갱신 방식 비교: 동기식/반동기식/감쇠)
+| 수치 | 출처 | 위치 |
+|---|---|---|
+| 체커보드: 동기식·감쇠 2주기, 반동기식 1 sweep 수렴 | review/t62_misc.json | 본문, SI Fig. schemes(a) |
+| 벽 잔차 N=30: 동기식 7.0e-6, 반동기식 2.9e-9 | review/t62_decay.csv | SI |
+| 약한 소스 완화 인자: 예측 λ_f, λ_f² 일치(f=1: 0.718/0.521 대 0.727/0.529) | review/t62_weak.csv | SI |
+| 벤치마크 MARE: 반동기식 = 동기식 (N=30, 60), 반동기식 N=15 동일 | review/t62_bench.csv, t62c_bench_rbN.csv | 본문, SI |
+| 세포 미정착 영상(30/200): 동기식 이진 43/6, 연속 48/18; 반동기식 19/0, 37/2 | review/t62_cells.csv | SI |
+| 세포 계수 오차(반동기식): 이진 15.2/19.7/1571, 연속 18.1/17.5/17.4 (잡음 0/0.1/0.2); merged 중앙값 5.6, 5.3 | review/t62c_cells_rb.csv | 본문, SI Table 3, Fig. 8 |
+| 1픽셀 이동: 반동기식 둘레 변화 ≤3e-6(잡음 없음), ≤8e-4(1%) | review/t62b_shift.csv | SI |
+
+## rev17 (SI 그림 6: 벽돌 → 기울어진 사진 수평 맞추기)
+| 수치 | 출처 | 위치 |
+|---|---|---|
+| 추적 기울기비: PBGIA 비보정 1.15(수평선)/1.30(건물), 보정 1.05/1.05, 가우스 1.08/1.09 | level/t64b_level.csv | SI 텍스처 절, SI Fig. 6 |
+| 추적 rms 오차: 보정 PBGIA 0.70°/0.64°, 가우스 0.95°/1.10°, 비보정 1.82°/3.87° | level/t64b_level.csv | SI |
+| 편향 예측 증폭 1+4a₁ = 1.17 (a₁=2.39°) | nsteps/t59_bias.json | SI |
+| 원본 기울기: PBGIA −2.25°(#16)/−2.09°(#08), 가우스 −2.14/−1.35, 해안선 직선 맞춤 −1.8° (±0.5°) | t64b_level.csv, /tmp 해안선 맞춤(t64 계열) | SI |
+
+## rev18 (그림 6 d–g: 잔디 → 합성 지문)
+| 수치 | 출처 | 위치 |
+|---|---|---|
+| 합성 지문 420×360, 융선 주기 λ = 9 px, 코어 (165,180), 델타 (300,110) | fingerprint/t67_fingerprint.npz, .json (t67_fingerprint.py) | 본문 Methods |
+| σ = 1.5: 결함 111개, 세부점 일치 73% (무작위 4.5%, 부호 교환 49%), 재현율 68%; σ = 2: 54개, 69% (5.6%, 46%), 32% | fingerprint/t68_sigma.csv (t68_fingerprint_defects.py) | 본문, SI Note 3, 그림 6d–e |
+| 쌍 간격 중앙값 3.6 px (사분위 2.8–4.1) | fingerprint/t68_pairs.json | 본문, SI |
+| σ = 3–20: 결함 2개(코어, 델타), 코어 오차 3.5–5.5 px, 델타 오차 0.7–2.9 px, 순 전하 0 | t68_sigma.csv | 본문, 그림 6f–g |
+
+## rev19 (그림 8 세포 핵: 예시 영상·산점도 교체)
+| 수치 | 출처 | 위치 |
+|---|---|---|
+| 예시 영상 a5e695fc (512×640): 주석 49개, Otsu 656개, PBGIA(연속 원천, red-black) 41개 | fig_cells.py 출력, cells/t60_cells.csv, review/t62c_cells_rb.csv | 그림 8a–c |
+| 영상별 상대 계수 오차 (PBGIA 연속 원천, 조정 Otsu) | review/t62c_cells_rb.csv, cells/t60_cells.csv | 그림 8d, f |
+
+## rev20 (확장 시험: 스핀 격자를 픽셀 격자보다 촘촘하게)
+| 수치 | 출처 | 위치 |
+|---|---|---|
+| a₁ = 2.39°, 0.50°, 0.21° (n = 1–3), −0.90° (R45°); a₂ = 0.31°, 0.04°, 0.02°, 0.06° | superlattice/t69_planar.json (t69_superlattice.py) | 본문 Discussion, SI 3.7, SI 표 2a |
+| m(φ) 폭 1.79, 1.34, 1.28, 1.04%; A + B/n² 맞춤 A = 1.19%, B = 0.61%, n = 3 예측 1.25% | t69_planar.json, t69_planar.csv | SI 3.7 |
+| 비용(스윕 × 픽셀당 사이트) 1, 14, 70, 3.7 | t69_planar.json의 N | 본문, SI 표 2a |
+| 원판 자세 퍼짐 0.75–0.77, 0.20, 0.12, 0.11, 0.10% (R = 6–24, 네 격자 2% 이내 동일) | superlattice/t69_disks_summary.csv | SI 3.7, SI 표 2b |

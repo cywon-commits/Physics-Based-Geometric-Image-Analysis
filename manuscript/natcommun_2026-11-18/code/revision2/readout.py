@@ -3,8 +3,8 @@ B = sum_x w(x)/m(kappa(x)),  w = 1/2 |G s| (centered differences),
 m(kappa) = m_bar + b1 k + b2 k^2 + b3 k^3, k = |div(grad s_sigma/|grad s_sigma|)| (sigma=1), clipped.
 m_bar from planar walls (t10_weighted.py); b_i from disk/sphere sweeps (t10_curvfit.csv). No benchmark data used."""
 import numpy as np, scipy.ndimage as ndi
-MBAR={2:1.018862336220135,3:1.0160235364993773}
-COEF={2:(0.03832279585463617,-0.7483716972129485,0.4327409658981928),3:(0.08089726637158838,-0.7269344802036861,0.4169082380177215)}
+MBAR={2:1.018862336220135,3:1.0191629063916545}   # 3D: planar walls >= 9 voxels apart (t73; was 1.0160 on 60^3 boxes)
+COEF={2:(0.03832279585463617,-0.7483716972129485,0.4327409658981928),3:(0.05310278949390283,-0.6601592190153166,0.37014894797983766)}
 KMAX={2:0.45,3:0.85}
 def grad(s): return [(np.roll(s,-1,a)-np.roll(s,1,a))*0.5 for a in range(s.ndim)]
 def tv_density(s): return 0.5*np.sqrt(sum(g*g for g in grad(s)))

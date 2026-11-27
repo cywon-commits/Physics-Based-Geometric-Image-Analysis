@@ -1,0 +1,52 @@
+quantity,printed,recomputed,status,where
+"Table 1 PBGIA 2D, flip 0.0",0.54,0.5443584732703958,OK,"Table 1, abstract"
+"Table 1 PBGIA 2D, flip 0.002",0.58,0.5799551021739598,OK,"Table 1, abstract"
+"Table 1 PBGIA 2D, flip 0.01",0.81,0.8137482265801061,OK,"Table 1, abstract"
+"Table 1 PBGIA 3D, flip 0.0",0.36,0.3566304101593463,OK,Table 1
+"Table 1 PBGIA 3D, flip 0.002",0.37,0.36584925515083494,OK,Table 1
+"Table 1 PBGIA 3D, flip 0.01",0.49,0.49337801911383994,OK,Table 1
+"Table 1 crofton_cal 2D, flip 0.0",0.81,0.8061000107855332,OK,Table 1
+"Table 1 crofton_cal 2D, flip 0.002",106.0,106.19921207331718,OK,Table 1
+"Table 1 crofton_cal 2D, flip 0.01",539.0,538.5144173205268,OK,Table 1
+"Table 1 mc_cal 3D, flip 0.0",0.35,0.34886951231075813,OK,Table 1
+"Table 1 mc_cal 3D, flip 0.002",96.0,96.12291769457141,OK,Table 1
+"Table 1 mc_cal 3D, flip 0.01",508.0,508.1764229970018,OK,Table 1
+"Table 1 gauss_cal 2D, flip 0.0",0.7,0.6971272687572564,OK,Table 1
+"Table 1 gauss_cal 2D, flip 0.002",0.71,0.711454744609756,OK,Table 1
+"Table 1 gauss_cal 2D, flip 0.01",1.06,1.0618154597809129,OK,Table 1
+"Table 1 gauss_cal 3D, flip 0.0",0.56,0.562829662811216,OK,Table 1
+"Table 1 gauss_cal 3D, flip 0.002",0.76,0.7591403548533341,OK,Table 1
+"Table 1 gauss_cal 3D, flip 0.01",10.1,10.100786021108378,OK,Table 1
+"Table 1 median_crofton_cal 2D, flip 0.0",1.17,1.1663508496643906,OK,Table 1
+"Table 1 median_crofton_cal 2D, flip 0.002",1.16,1.1558552886281002,OK,Table 1
+"Table 1 median_crofton_cal 2D, flip 0.01",1.17,1.1724625682701257,OK,Table 1
+"Table 1 median_mc_cal 3D, flip 0.0",1.83,1.833818976781363,OK,Table 1
+"Table 1 median_mc_cal 3D, flip 0.002",1.81,1.8094706201704145,OK,Table 1
+"Table 1 median_mc_cal 3D, flip 0.01",1.78,1.7816773936730428,OK,Table 1
+"paired vs Gaussian, clean",-0.15,-0.153,OK,main text
+  lower,-0.22,-0.22,OK,main
+  upper,-0.09,-0.086,OK,main
+"paired vs Gaussian, 1%",-0.25,-0.248,OK,main text
+  lower,-0.4,-0.398,OK,main
+  upper,-0.11,-0.111,OK,main
+h/J=1.5 vs 2 at 1%,-0.14,-0.144,OK,main text
+"2D without disks, PBGIA",0.59,0.5862458919941624,OK,main text
+m2 bar,1.0189,1.018862336220135,OK,main text
+m3 bar (t10),1.0192,1.0191629063916545,OK,main text
+wall residual N=20,0.0001,0.00010806427974335828,OK,main text
+wall residual N=30,6e-06,6.41950210050165e-06,OK,main text
+runtime 2D N=30 incl. readout (ms),12.0,11.932538000002069,OK,main text
+runtime 3D N=30 incl. readout (s),0.32,0.3151954443333504,OK,main text
+runtime Gaussian+MS (ms),0.4,0.4002242399997158,OK,main text
+runtime marching cubes (ms),12.0,11.814976799996657,OK,main text
+"cells binary source, raw",15.2,15.234391693978672,OK,"main text, Fig. 8"
+"cells continuous, raw",18.1,18.130760715699914,OK,main text
+"cells continuous, noise 0.2",17.4,17.42777878580914,OK,main text
+"cells merged median, binary",5.6,5.555555555555555,OK,main text
+"cells merged median, continuous",5.3,5.3418803418803416,OK,main text
+"cells plain Otsu, raw",64.0,64.15346200771427,OK,main text
+"cells plain Otsu, max fold",14.0,14.090909090909092,OK,main text
+"cells tuned pipeline, raw",16.0,16.02865405049478,OK,main text
+cells tuned merged median,4.2,4.173913043478262,OK,main text
+"cells tuned, noise 0.2",17.2,17.16993138446592,OK,main text
+m3 bar from Voronoi weights (t65),1.0192,1.01916,OK,"main text, SI"

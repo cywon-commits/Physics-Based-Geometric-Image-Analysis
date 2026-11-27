@@ -1,5 +1,13 @@
 # PBGIA manuscript and reproducibility release (2026-11-17)
 
+> **Status, 2026-11-22.** The current manuscript is the Nature Communications draft in `nc/` (`nc_main.tex`,
+> `nc_si.tex`). Its scripts are in `code/revision2/` (scripts `t*.py`, up to `t77`) and `figures_src/`, its numerical results in
+> `data/revision2/`, and its figures in `figures/`. `build/` holds the scripts that assemble the arXiv and journal
+> packages. `main.tex` and `main.pdf` are the earlier integrated draft, kept for reference. Many scripts carry the
+> absolute paths of the working machine and read intermediate arrays (`.npz`) that are not stored here; they
+> document how each number was obtained and need path changes to run elsewhere. The installable package `pbgia`
+> at the repository root, with its tests, is portable.
+
 This folder collects the integrated interdisciplinary manuscript and its figures, numerical results, and scripts. It is a working draft, not a journal-submitted version.
 
 ## Entry points

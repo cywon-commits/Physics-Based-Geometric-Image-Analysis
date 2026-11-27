@@ -22,9 +22,10 @@ def directors(ax,img,res,color,step=11,max_length=11,gate=.25,crop=None):
     seg=np.stack([np.stack([xc-.5*L*u,yc-.5*L*v],-1),np.stack([xc+.5*L*u,yc+.5*L*v],-1)],1)
     ax.imshow(0.25+0.5*stretch(img),cmap='gray',vmin=0,vmax=1); ax.add_collection(LineCollection(seg,colors=color,linewidths=0.9))
     if crop is not None: ax.set_xlim(crop[0],crop[1]); ax.set_ylim(crop[1],crop[0])
+    else: ax.set_xlim(-0.5,img.shape[1]-0.5); ax.set_ylim(img.shape[0]-0.5,-0.5)   # sticks must not widen the view
 # ---- merged gallery: 4 representative textures
 pick=[(0,'curved strata\n(synthetic)'),(1,'collagen-like\nfibers (synthetic)'),(4,'textile weave\n(synthetic)'),(7,'retinal vessels\n(CC0)')]
-fig,ax=plt.subplots(4,4,figsize=(FULL,FULL*0.99),layout='constrained')
+fig,ax=plt.subplots(4,4,figsize=(0.74*FULL,0.74*FULL*0.99),layout='constrained')
 for i,(idx,nm) in enumerate(pick):
     im=cases[idx][1]; p=mt.multi_field(im); st=mt.structure_tensor(im)
     ax[i,0].imshow(stretch(im),cmap='gray',vmin=0,vmax=1); directors(ax[i,1],im,p,C['pbgia']); directors(ax[i,2],im,cont_field(im),C['pbgia']); directors(ax[i,3],im,st,C['conv'])

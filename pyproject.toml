@@ -8,6 +8,7 @@ dynamic = ["version"]
 description = "Physics-based geometric image analysis: boundary extent, normals, director defects and topology from the spin texture a binary image induces"
 readme = "pbgia/README.md"
 requires-python = ">=3.9"
+license = { text = "MIT" }
 authors = [{ name = "Changyeon Won", email = "cywon@khu.ac.kr" }]
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
 keywords = ["image analysis", "perimeter", "surface area", "topological defects", "Euler characteristic", "spin texture"]

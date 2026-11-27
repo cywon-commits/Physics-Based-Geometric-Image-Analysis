@@ -1,0 +1,15 @@
+{
+  "title": "Physics-Based Geometric Image Analysis (PBGIA): code, data and manuscript sources",
+  "upload_type": "software",
+  "description": "Code, numerical results, figure scripts and manuscript sources for physics-based geometric image analysis (PBGIA): a binary image acts as a field on unit-vector spins, and the fixed points of a local alignment rule give boundary extent, normals, a projective director with half-integer defects, and an integer degree equal to the Euler characteristic. Includes the installable Python package <code>pbgia</code>, the benchmark with exact geometry, and the scripts and data behind every figure and number of the manuscript. Third-party images keep their own licenses; see THIRD_PARTY_NOTICES.md.",
+  "creators": [
+    {"name": "Won, Changyeon", "affiliation": "Department of Physics, Kyung Hee University, Seoul, Republic of Korea"}
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "version": "0.1.0",
+  "keywords": ["image analysis", "spin texture", "total variation", "topological defects", "Euler characteristic", "magnetic domains"],
+  "related_identifiers": [
+    {"identifier": "https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis", "relation": "isSupplementTo", "resource_type": "software"}
+  ]
+}

@@ -16,13 +16,14 @@ for p,q in pairs:
     for g in G: pl[g].append((math.degrees(math.atan2(p,q)),wts(s,g).sum()/(2*L*math.hypot(p,q))))
 for g in G:
     phi,m=map(np.array,zip(*pl[g])); out[f'm2_{g}']=float(np.trapezoid(m,phi)/45)
-L3=60; idx=np.indices((L3,)*3).astype(np.float64)+0.5
+# periodic box per normal with walls >= 9 voxels apart (was 60^3 for all normals; see t73)
 cand=[(p,q,r) for p in range(0,8) for q in range(0,p+1) for r in range(0,q+1) if p>0 and math.gcd(math.gcd(p,q),r)==1 and p*p+q*q+r*r<=50]
 N=np.array(cand,float);N/=np.linalg.norm(N,axis=1)[:,None]
 u=np.random.default_rng(0).normal(size=(400000,3));u=np.sort(np.abs(u/np.linalg.norm(u,axis=1)[:,None]),axis=1)[:,::-1]
 vw=np.bincount(np.argmax(u@N.T,axis=1),minlength=len(cand))/len(u)
 m3={g:[] for g in G}
 for (p,q,r) in cand:
+    L3=max(60,30*math.ceil(18*math.sqrt(p*p+q*q+r*r)/30)); idx=np.indices((L3,)*3).astype(np.float64)+0.5
     s=generate3(((p*idx[0]+q*idx[1]+r*idx[2])%L3)<L3/2,30)[1].astype(np.float64)
     for g in G: m3[g].append(wts(s,g).sum()/(2*L3*L3*math.sqrt(p*p+q*q+r*r)))
 for g in G: out[f'm3_{g}']=float((vw*np.array(m3[g])).sum())

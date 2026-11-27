@@ -21,18 +21,32 @@ def draw(ax,img,q,step=9,L0=9,color=C['pbgia'],defs=None,truth=None,ms=4.5):
     noaxis(ax); ax.set_xlim(0,W);ax.set_ylim(H,0)
 truth=[(110,100,+.5),(110,140,-.5),(220,110,+.5),(220,220,-.5)]
 img=np.load(f'{D}/t15_lic_img.npy'); raw=np.load('/home/claude/work/data/t15_lic_raw.npy')
-cases=mt.construct_cases(); gimg=cases[8][1]; graw=raw_tensor(gimg)
+fp=np.load(f'{D}/fingerprint/t67_fingerprint.npz'); fimg=fp['img']; fmask=fp['mask']; fraw=np.load(f'{D}/fingerprint/t68_raw.npy')
+import json as _j; fmeta=_j.load(open(f'{D}/fingerprint/t67_fingerprint.json')); finner=ndi.binary_erosion(fmask,iterations=int(2.5*fmeta['lam']))
+fsing=[(fmeta['core'][0],fmeta['core'][1],.5),(fmeta['delta'][0],fmeta['delta'][1],-.5)]
+def fdefs(q):
+    return [(r,c,k) for r,c,k in defect_list(q,2) if finner[int(r),int(c)]]
 fig=plt.figure(figsize=(FULL,6.6),layout='constrained'); gs=fig.add_gridspec(3,4,height_ratios=[1,1,0.95])
 a=fig.add_subplot(gs[0,0]); q,_=qfield(raw,8); draw(a,img,q,defs=defect_list(q,24),truth=truth); a.set_title('synthetic, $\\sigma=8$'); imlabel(a,'a')
 b=fig.add_subplot(gs[0,1]); q,_=qfield(raw,20); draw(b,img,q,defs=defect_list(q,24),truth=truth); b.set_title('synthetic, $\\sigma=20$'); imlabel(b,'b')
 c=fig.add_subplot(gs[0,2:]); t=pd.read_csv(f'{D}/t15_lic_sigma.csv')
 for m,col,mk,lb in (('PBGIA','pbgia','o','PBGIA director'),('ST','conv','^','image structure tensor')):
     q_=t[t.method==m]; c.plot(q_.sigma,(q_.n_plus+q_.n_minus).clip(lower=0.5),mk+'-',color=C[col],ms=3.5,label=lb)
-for dd in (40,110): c.axvline(0.4413*dd,color=C['theory'],ls='--',lw=0.8); c.text(0.4413*dd*1.04,150,f'$0.441\\,d$\n$d={dd}$',fontsize=6.5)
+for dd in (40,110): c.axvline(0.4413*dd,color=C['theory'],ls='--',lw=0.8); c.text(0.4413*dd*0.96,150,f'$0.441\\,d$\n$d={dd}$',fontsize=7,ha='right')
 c.axhline(4,color=C['prev'],lw=0.6,ls=':'); c.set(xscale='log',yscale='log',xlabel='Gaussian window $\\sigma$ (pixels)',ylabel='detected defects',ylim=(0.4,1000))
 c.set_xticks([2,4,8,16,32],['2','4','8','16','32']); c.minorticks_off(); c.legend(loc='lower left'); label(c,'c')
-for j,s in enumerate((2,4,8,16)):
-    a=fig.add_subplot(gs[1,j]); q,_=qfield(graw,s); draw(a,gimg,q,step=8,L0=8,defs=defect_list(q,24),ms=2.6 if s<8 else 4); a.set_title(f'grass, $\\sigma={s}$'); imlabel(a,'defg'[j])
+Z=(118,258,104,244)   # zoom window (rows r0:r1, cols c0:c1) for the two small windows
+for j,s in enumerate((1.5,2,4,12)):
+    a=fig.add_subplot(gs[1,j]); q,_=qfield(fraw,s); dd=fdefs(q)
+    if s<4:
+        r0,r1,c0,c1=Z; sub=[(r-r0,c-c0,k) for r,c,k in dd if r0<=r<r1 and c0<=c<c1]
+        draw(a,np.where(fmask,fimg,0.5)[r0:r1,c0:c1],q[r0:r1,c0:c1],step=6,L0=5,defs=sub,ms=4.2)
+        a.set_title(f'fingerprint detail, $\\sigma={s:g}$',fontsize=7)
+    else:
+        draw(a,np.where(fmask,fimg,0.5),q,step=12,L0=9,defs=dd,truth=fsing,ms=4.5)
+        a.set_title(f'fingerprint, $\\sigma={s:g}$',fontsize=7)
+        if s==4: a.add_patch(plt.Rectangle((Z[2],Z[0]),Z[3]-Z[2],Z[1]-Z[0],fill=False,ec='white',lw=0.9,ls='--'))
+    imlabel(a,'defg'[j])
 h=fig.add_subplot(gs[2,:2]); k=pd.read_csv(f'{D}/t14_core.csv'); rho=np.linspace(0,3,200)
 for s,mk,col in ((4,'o','pbgia'),(8,'s','smooth'),(16,'^','init')):
     q_=k[k.sigma==s]; h.plot(q_.rho,q_.amp,mk,color=C[col],ms=3,ls='none',label=f'lattice, $\\sigma={s}$')
@@ -42,7 +56,7 @@ i=fig.add_subplot(gs[2,2:]); r=pd.read_csv(f'{D}/t16_real_sigma.csv'); r=r[r.met
 show=[('CC0 grass texture','grass','#0b3d78','o'),('Textile weave (synthetic)','weave','#1f5fae','D'),('CC0 retina vessel contrast','retina','#2a78d6','s'),('CC0 brick wall','brick','#6fa3e6','^'),('Wood grain (synthetic)','wood','#a9c8f0','d')]
 for nm,lb,col,mk in show:
     q_=r[r.image==nm]; i.plot(q_.sigma,q_.n_defects.clip(lower=0.5),mk+'-',color=col,mec='#0b3d78',mew=0.4,ms=3.5,label=lb)
-ss=np.array([2,16]); i.plot(ss,A/(4*np.pi*ss**2),color=C['theory'],lw=1.1,label='random field $A/4\\pi\\sigma^2$')
+ss=np.array([2,16]); i.plot(ss,A/(4*np.pi*ss**2),color=C['theory'],lw=1.1,label='random, $A/4\\pi\\sigma^2$')
 i.set(xscale='log',yscale='log',xlabel='Gaussian window $\\sigma$ (pixels)',ylabel='defects in ROI',ylim=(0.4,3000)); i.set_xticks([2,4,8,16],['2','4','8','16']); i.minorticks_off()
-i.legend(loc='lower left',ncol=2,fontsize=6.3); label(i,'i')
+i.legend(loc='lower left',ncol=2,fontsize=7,columnspacing=0.8,handlelength=1.6); label(i,'i')
 save(fig,'Fig7_director_defects',OUT); print('ok')

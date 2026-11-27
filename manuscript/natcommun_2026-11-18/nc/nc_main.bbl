@@ -1,4 +1,4 @@
-\begin{thebibliography}{22}
+\begin{thebibliography}{30}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -6,13 +6,13 @@
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
 \bibitem[Mermin(1979)]{Mermin1979}
-N.~David Mermin.
+N.~D. Mermin.
 \newblock The topological theory of defects in ordered media.
 \newblock \emph{Reviews of Modern Physics}, 51:\penalty0 591--648, 1979.
 \newblock \doi{10.1103/RevModPhys.51.591}.
 
 \bibitem[Nagaosa and Tokura(2013)]{Nagaosa2013}
-Naoto Nagaosa and Yoshinori Tokura.
+N.~Nagaosa and Y.~Tokura.
 \newblock Topological properties and dynamics of magnetic skyrmions.
 \newblock \emph{Nature Nanotechnology}, 8:\penalty0 899--911, 2013.
 \newblock \doi{10.1038/nnano.2013.243}.
@@ -24,6 +24,13 @@ W.~E. Lorensen and H.~E. Cline.
 \newblock In \emph{Proceedings of SIGGRAPH '87}, pages 163--169, 1987.
 \newblock \doi{10.1145/37402.37422}.
 
+\bibitem[Lachaud et~al.(2022)Lachaud, Romon, and Thibert]{Lachaud2022}
+J.-O. Lachaud, P.~Romon, and B.~Thibert.
+\newblock Corrected curvature measures.
+\newblock \emph{Discrete \& Computational Geometry}, 68:\penalty0 477--524,
+  2022.
+\newblock \doi{10.1007/s00454-022-00399-4}.
+
 \bibitem[Bigun et~al.(1991)Bigun, Granlund, and Wiklund]{Bigun1991}
 J.~Bigun, G.~H. Granlund, and J.~Wiklund.
 \newblock Multidimensional orientation estimation with applications to texture
@@ -33,14 +40,21 @@ J.~Bigun, G.~H. Granlund, and J.~Wiklund.
 \newblock \doi{10.1109/34.85668}.
 
 \bibitem[Di~Zenzo(1986)]{DiZenzo1986}
-Silvano Di~Zenzo.
+S.~Di~Zenzo.
 \newblock A note on the gradient of a multi-image.
 \newblock \emph{Computer Vision, Graphics, and Image Processing}, 33\penalty0
   (1):\penalty0 116--125, 1986.
 \newblock \doi{10.1016/0734-189X(86)90223-9}.
 
+\bibitem[Hacquard and Lebovici(2024)]{Hacquard2024}
+O.~Hacquard and V.~Lebovici.
+\newblock Euler characteristic tools for topological data analysis.
+\newblock \emph{Journal of Machine Learning Research}, 25\penalty0
+  (240):\penalty0 1--39, 2024.
+\newblock URL \url{https://jmlr.org/papers/v25/23-0353.html}.
+
 \bibitem[Modica(1987)]{Modica1987}
-Luciano Modica.
+L.~Modica.
 \newblock The gradient theory of phase transitions and the minimal interface
   criterion.
 \newblock \emph{Archive for Rational Mechanics and Analysis}, 98\penalty0
@@ -68,7 +82,7 @@ L.~I. Rudin, S.~Osher, and E.~Fatemi.
 \newblock \doi{10.1016/0167-2789(92)90242-F}.
 
 \bibitem[Park et~al.(2024)Park, Moon, Yoon, Kwon, and Won]{Park2024AMT}
-Seong~Min Park, Tae~Jung Moon, Han~Gyu Yoon, Hee~Young Kwon, and Changyeon Won.
+S.~M. Park, T.~J. Moon, H.~G. Yoon, H.~Y. Kwon, and C.~Won.
 \newblock Indexing topological numbers on images by transferring chiral
   magnetic textures.
 \newblock \emph{Advanced Materials Technologies}, 9\penalty0 (19):\penalty0
@@ -76,21 +90,32 @@ Seong~Min Park, Tae~Jung Moon, Han~Gyu Yoon, Hee~Young Kwon, and Changyeon Won.
 \newblock \doi{10.1002/admt.202400172}.
 
 \bibitem[Moon et~al.(2025)Moon, Park, Yoon, Yu, Kwon, and Won]{Moon2025SR}
-Tae~Jung Moon, Seong~Min Park, Han~Gyu Yoon, Gyunghun Yu, Hee~Young Kwon, and
-  Changyeon Won.
-\newblock Computing euler characteristic of {N}-dimensional objects via a
+T.~J. Moon, S.~M. Park, H.~G. Yoon, G.~Yu, H.~Y. Kwon, and C.~Won.
+\newblock Computing {E}uler characteristic of {N}-dimensional objects via a
   skyrmion-inspired overlaying ({N}+1)-dimensional chiral field.
 \newblock \emph{Scientific Reports}, 15:\penalty0 11259, 2025.
 \newblock \doi{10.1038/s41598-025-95495-9}.
 
 \bibitem[Park et~al.(2025)Park, Moon, Yu, Yoon, Choi, Kwon, and
   Won]{Park2025iScience}
-Seong~Min Park, Tae~Jung Moon, Gyunghun Yu, Han~Gyu Yoon, Jun~Woo Choi,
-  Hee~Young Kwon, and Changyeon Won.
-\newblock Characterizing topological properties in 2d textures with magnetic
+S.~M. Park, T.~J. Moon, G.~Yu, H.~G. Yoon, J.~W. Choi, H.~Y. Kwon, and C.~Won.
+\newblock Characterizing topological properties in {2D} textures with magnetic
   structure tensors.
 \newblock \emph{iScience}, 28:\penalty0 112592, 2025.
 \newblock \doi{10.1016/j.isci.2025.112592}.
+
+\bibitem[Fruchart et~al.(2021)Fruchart, Hanai, Littlewood, and
+  Vitelli]{Fruchart2021}
+M.~Fruchart, R.~Hanai, P.~B. Littlewood, and V.~Vitelli.
+\newblock Non-reciprocal phase transitions.
+\newblock \emph{Nature}, 592\penalty0 (7854):\penalty0 363--369, 2021.
+\newblock \doi{10.1038/s41586-021-03375-9}.
+
+\bibitem[Avni et~al.(2025)Avni, Fruchart, Martin, Seara, and Vitelli]{Avni2025}
+Y.~Avni, M.~Fruchart, D.~Martin, D.~Seara, and V.~Vitelli.
+\newblock Nonreciprocal {Ising} model.
+\newblock \emph{Physical Review Letters}, 134:\penalty0 117103, 2025.
+\newblock \doi{10.1103/PhysRevLett.134.117103}.
 
 \bibitem[Dzyaloshinskii(1958)]{Dzyaloshinskii1958}
 I.~Dzyaloshinskii.
@@ -104,6 +129,22 @@ T.~Moriya.
 \newblock Anisotropic superexchange interaction and weak ferromagnetism.
 \newblock \emph{Physical Review}, 120:\penalty0 91--98, 1960.
 \newblock \doi{10.1103/PhysRev.120.91}.
+
+\bibitem[Li et~al.(2024)Li, Zarei, Tran, Wang, Baskaran, Fraden, Hagan, and
+  Hong]{Li2024SM}
+Y.~Li, Z.~Zarei, P.~N. Tran, Y.~Wang, A.~Baskaran, S.~Fraden, M.~F. Hagan, and
+  P.~Hong.
+\newblock A machine learning approach to robustly determine director fields and
+  analyze defects in active nematics.
+\newblock \emph{Soft Matter}, 20:\penalty0 1869--1883, 2024.
+\newblock \doi{10.1039/D3SM01253K}.
+
+\bibitem[Ren et~al.(2024)Ren, Wang, Tang, and Zhang]{Ren2024PRR}
+H.~Ren, W.~Wang, W.~Tang, and R.~Zhang.
+\newblock Machine eye for defects: machine learning-based solution to identify
+  and characterize topological defects in textured images of nematic materials.
+\newblock \emph{Physical Review Research}, 6:\penalty0 013259, 2024.
+\newblock \doi{10.1103/PhysRevResearch.6.013259}.
 
 \bibitem[Berry and Dennis(2000)]{Berry2000}
 M.~V. Berry and M.~R. Dennis.
@@ -119,12 +160,51 @@ B.~Berg and M.~L{\"u}scher.
 \newblock \emph{Nuclear Physics B}, 190\penalty0 (2):\penalty0 412--424, 1981.
 \newblock \doi{10.1016/0550-3213(81)90568-X}.
 
+\bibitem[Labrie-Boulay et~al.(2024)Labrie-Boulay, Winkler, Franzen, Romanova,
+  Fangohr, and Kl{\"a}ui]{LabrieBoulay2024}
+I.~Labrie-Boulay, T.~B. Winkler, D.~Franzen, A.~Romanova, H.~Fangohr, and
+  M.~Kl{\"a}ui.
+\newblock Machine-learning-based detection of spin structures.
+\newblock \emph{Physical Review Applied}, 21:\penalty0 014014, 2024.
+\newblock \doi{10.1103/PhysRevApplied.21.014014}.
+
+\bibitem[McCray et~al.(2024)McCray, Bender, Petford-Long, and
+  Phatak]{McCray2024}
+A.~R.~C. McCray, A.~Bender, A.~Petford-Long, and C.~Phatak.
+\newblock Simulation-trained machine learning models for {L}orentz transmission
+  electron microscopy.
+\newblock \emph{APL Machine Learning}, 2\penalty0 (2), 2024.
+\newblock \doi{10.1063/5.0197138}.
+
+\bibitem[Kronseder et~al.(2015)Kronseder, Meier, Zimmermann, Buchner, Vogel,
+  and Back]{Kronseder2015}
+M.~Kronseder, T.~N.~G. Meier, M.~Zimmermann, M.~Buchner, M.~Vogel, and C.~H.
+  Back.
+\newblock Real-time observation of domain fluctuations in a two-dimensional
+  magnetic model system.
+\newblock \emph{Nature Communications}, 6:\penalty0 6832, 2015.
+\newblock \doi{10.1038/ncomms7832}.
+
+\bibitem[Zhao and {Fernandez-Pacheco Chicon}(2026)]{Zhao2026}
+L.~Zhao and A.~{Fernandez-Pacheco Chicon}.
+\newblock Dataset for extended depth of field magneto-optical {K}err microscopy
+  for applications in {3D} nanomagnetism.
+\newblock TU Wien Research Data, version v1, 2026.
+\newblock Data of arXiv:2601.08059. \doi{10.48436/0196e-9b515}.
+
+\bibitem[Guddeti(2020)]{KerrPy}
+S.~Guddeti.
+\newblock {KerrPy} -- {A}n {OpenCV} based {P}ython project for processing
+  {K}err microscopy image, version 0.2.4.
+\newblock Software, 2020.
+\newblock URL \url{https://github.com/Baalkikhaal/KerrPy}.
+
 \bibitem[Caicedo et~al.(2019)Caicedo, Goodman, Karhohs, Cimini, Ackerman,
   Haghighi, Heng, Becker, Doan, McQuin, Rohban, Singh, and
   Carpenter]{Caicedo2019}
-Juan~C. Caicedo, Allen Goodman, Kyle~W. Karhohs, Beth~A. Cimini, Jeanelle
-  Ackerman, Marzieh Haghighi, CherKeng Heng, Tim Becker, Minh Doan, Claire
-  McQuin, Mohammad Rohban, Shantanu Singh, and Anne~E. Carpenter.
+J.~C. Caicedo, A.~Goodman, K.~W. Karhohs, B.~A. Cimini, J.~Ackerman,
+  M.~Haghighi, C.~Heng, T.~Becker, M.~Doan, C.~McQuin, M.~Rohban, S.~Singh, and
+  A.~E. Carpenter.
 \newblock Nucleus segmentation across imaging experiments: the 2018 {Data
   Science Bowl}.
 \newblock \emph{Nature Methods}, 16:\penalty0 1247--1253, 2019.
@@ -132,7 +212,7 @@ Juan~C. Caicedo, Allen Goodman, Kyle~W. Karhohs, Beth~A. Cimini, Jeanelle
 
 \bibitem[Schmidt et~al.(2018)Schmidt, Weigert, Broaddus, and
   Myers]{Schmidt2018}
-Uwe Schmidt, Martin Weigert, Coleman Broaddus, and Gene Myers.
+U.~Schmidt, M.~Weigert, C.~Broaddus, and G.~Myers.
 \newblock Cell detection with star-convex polygons.
 \newblock In \emph{Medical Image Computing and Computer Assisted Intervention
   -- MICCAI 2018}, volume 11071 of \emph{Lecture Notes in Computer Science},
@@ -142,31 +222,10 @@ Uwe Schmidt, Martin Weigert, Coleman Broaddus, and Gene Myers.
 \bibitem[van~der Walt et~al.(2014)van~der Walt, Sch\"onberger, Nunez-Iglesias,
   Boulogne, Warner, Yager, Gouillart, Yu, and {the scikit-image
   contributors}]{VanderWalt2014}
-St\'efan van~der Walt, Johannes~L. Sch\"onberger, Juan Nunez-Iglesias,
-  Fran\c{c}ois Boulogne, Joshua~D. Warner, Neil Yager, Emmanuelle Gouillart,
-  Tony Yu, and {the scikit-image contributors}.
-\newblock {scikit-image}: Image processing in python.
+S.~van~der Walt, J.~L. Sch\"onberger, J.~Nunez-Iglesias, F.~Boulogne, J.~D.
+  Warner, N.~Yager, E.~Gouillart, T.~Yu, and {the scikit-image contributors}.
+\newblock {scikit-image}: Image processing in {P}ython.
 \newblock \emph{PeerJ}, 2:\penalty0 e453, 2014.
 \newblock \doi{10.7717/peerj.453}.
-
-\bibitem[McCray et~al.(2024)]{McCray2024}
-Arthur R.~C. McCray et~al.
-\newblock Simulation-trained machine learning models for {L}orentz transmission
-  electron microscopy.
-\newblock \emph{APL Machine Learning}, 2024.
-\newblock \doi{10.1063/5.0197138}.
-
-\bibitem[Zhao et~al.(2026)Zhao, Fern{\'a}ndez-Pacheco, et~al.]{Zhao2026}
-Le~Zhao, Amalio Fern{\'a}ndez-Pacheco, et~al.
-\newblock Dataset for extended depth of field magneto-optical {K}err microscopy
-  for applications in {3D} nanomagnetism.
-\newblock \url{https://researchdata.tuwien.ac.at/records/0196e-9b515}, 2026.
-\newblock CC-BY 4.0.
-
-\bibitem[Guddeti(2020)]{KerrPy}
-Sreekar Guddeti.
-\newblock {KerrPy}: an {OpenCV}-based {P}ython project for processing {K}err
-  microscopy images, version 0.2.4.
-\newblock \url{https://github.com/Baalkikhaal/KerrPy}, 2020.
 
 \end{thebibliography}

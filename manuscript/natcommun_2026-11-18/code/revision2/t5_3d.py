@@ -1,3 +1,5 @@
+# Superseded for the planar constants: 60^3 boxes let the walls of |n|>=5 normals interact. The values used
+# now (m3_bar = 1.0192) come from t73_bench3d_isotropic.py (data/revision2/t5_planes3d_safe.csv).
 import numpy as np, csv, itertools, math
 from common import generate3, tv_per, pgrad
 # (a) planar walls with primitive normals in fundamental wedge p>=q>=r>=0

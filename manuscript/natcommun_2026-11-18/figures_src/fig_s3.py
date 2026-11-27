@@ -35,7 +35,7 @@ for j,(kind,desc,mode) in enumerate(spec):
     dv/=np.linalg.norm(dv); ax.view_init(elev=float(np.degrees(np.arcsin(np.clip(dv[2],0.25,0.8)))),azim=float(np.degrees(np.arctan2(dv[1],dv[0]))))
     ax.set_xticks([-20,0,20]);ax.set_yticks([-20,0,20]);ax.set_zticks([-20,0,20]); ax.tick_params(labelsize=5.5,pad=-2)
     ax.set_title(kind,pad=-2)
-    ax.text2D(0.0,0.97,f'({"abc"[j]})',transform=ax.transAxes,fontsize=FS,fontweight='bold')
+    ax.text2D(0.0,0.97,f'{"abc"[j]}',transform=ax.transAxes,fontsize=FS,fontweight='bold')
     # --- slice on the plane
     t=np.arange(-L,L+0.5,0.5); T1,T2=np.meshgrid(t,t,indexing='xy')
     P=cen[:,None,None]+e1[:,None,None]*T1+e2[:,None,None]*T2
@@ -52,6 +52,6 @@ for j,(kind,desc,mode) in enumerate(spec):
     bx.contour(T1,T2,sp,levels=[0],colors='white',linewidths=0.6)
     for sp_ in bx.spines.values(): sp_.set_visible(True); sp_.set_color(C['ink'])
     bx.set(xlabel='$u_1$ (voxels)',ylabel='$u_2$ (voxels)' if j==0 else None); bx.set_title(desc,fontsize=7); bx.grid(False)
-    bx.tick_params(labelsize=6); label(bx,'def'[j])
-cb=fig.colorbar(im,ax=fig.axes[-1],shrink=0.8,ticks=[-1,0,1],pad=0.02); cb.set_label('$s$',labelpad=1); cb.ax.tick_params(labelsize=6)
+    bx.tick_params(labelsize=7); label(bx,'def'[j])
+cb=fig.colorbar(im,ax=fig.axes[-1],shrink=0.8,ticks=[-1,0,1],pad=0.02); cb.set_label('$s$',labelpad=1); cb.ax.tick_params(labelsize=7)
 save(fig,'FigA3_S3_field',OUT); print('ok')

@@ -16,12 +16,14 @@ def planar(dim,D,h,als,N):
             s=gen(2,((-p*x+q*y)%L)<L/2,D,h,N); ph.append(math.degrees(math.atan2(p,q)))
             for a in als: out[a].append(tv(s,a).sum()/(2*L*math.hypot(p,q)))
         return {a:float(np.trapezoid(out[a],ph)/45) for a in als}
-    L=60; idx=np.indices((L,)*3).astype(float)+0.5
+    # periodic box per normal with walls >= 9 voxels apart (a 60^3 box for all normals let the walls of the
+    # highest-index normals interact; see t73_bench3d_isotropic.py)
     cand=[(p,q,r) for p in range(0,8) for q in range(0,p+1) for r in range(0,q+1) if p>0 and math.gcd(math.gcd(p,q),r)==1 and p*p+q*q+r*r<=50]
     Nn=np.array(cand,float); Nn/=np.linalg.norm(Nn,axis=1)[:,None]
     u=np.random.default_rng(0).normal(size=(200000,3)); u=np.sort(np.abs(u/np.linalg.norm(u,axis=1)[:,None]),axis=1)[:,::-1]
     w=np.bincount(np.argmax(u@Nn.T,axis=1),minlength=len(cand))/len(u)
     for (p,q,r) in cand:
+        L=max(60,30*math.ceil(18*math.sqrt(p*p+q*q+r*r)/30)); idx=np.indices((L,)*3).astype(float)+0.5
         s=gen(3,((p*idx[0]+q*idx[1]+r*idx[2])%L)<L/2,D,h,N)
         for a in als: out[a].append(tv(s,a).sum()/(2*L*L*math.sqrt(p*p+q*q+r*r)))
     return {a:float((w*np.array(out[a])).sum()) for a in als}

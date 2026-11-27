@@ -44,9 +44,9 @@ xs=np.linspace(0.02,0.745,4); wpan=0.215
 for j,(nm,m) in enumerate(cases2):
     place(render3d(draw2d(m)),[xs[j],0.55,wpan,0.36])
     r=t2[t2.case==nm.replace('annulus','ring') if nm=='disk + annulus' else t2.case==nm].iloc[0]
-    fig.text(xs[j]+wpan/2,0.965,nm,ha='center',fontsize=7.5,fontweight='bold',color=NAVY)
-    fig.text(xs[j]+wpan/2,0.925,f'$Q_2={r.Q2_solid_angle:.0f}$,   $\\chi={int(r.input_euler)}$',ha='center',fontsize=7)
-    fig.text(xs[j]+0.005,0.965,'abcd'[j],fontsize=9,fontweight='bold',va='center')
+    fig.text(xs[j]+wpan/2,0.965,nm,ha='center',fontsize=8.25,fontweight='bold',color=NAVY)
+    fig.text(xs[j]+wpan/2,0.925,f'$Q_2={r.Q2_solid_angle:.0f}$,   $\\chi={int(r.input_euler)}$',ha='center',fontsize=7.7)
+    fig.text(xs[j]+0.005,0.965,'abcd'[j],fontsize=9.9,fontweight='bold',va='center')
 # ---------------- 3D volumes
 chis={'sphere':1,'torus':0,'pair':2,'porous':-5}
 LIGHT2=np.array([-0.45,-0.55,0.70]); LIGHT2/=np.linalg.norm(LIGHT2)
@@ -74,9 +74,9 @@ def draw3d(kind):
 for j,kind in enumerate(['sphere','torus','pair','porous']):
     place(render3d(draw3d(kind)),[xs[j]+0.02,0.03,wpan-0.04,0.36])
     q=int(t3[t3.kind==kind].S3_integer_degree.iloc[0])
-    fig.text(xs[j]+wpan/2,0.465,kind,ha='center',fontsize=7.5,fontweight='bold',color=NAVY)
-    fig.text(xs[j]+wpan/2,0.425,f'$Q_3={q}$,   $\\chi(\\{{s>0\\}})={chis[kind]}$',ha='center',fontsize=7)
-    fig.text(xs[j]+0.005,0.465,'efgh'[j],fontsize=9,fontweight='bold',va='center')
+    fig.text(xs[j]+wpan/2,0.465,kind,ha='center',fontsize=8.25,fontweight='bold',color=NAVY)
+    fig.text(xs[j]+wpan/2,0.425,f'$Q_3={q}$,   $\\chi(\\{{s>0\\}})={chis[kind]}$',ha='center',fontsize=7.7)
+    fig.text(xs[j]+0.005,0.465,'efgh'[j],fontsize=9.9,fontweight='bold',va='center')
 cax=fig.add_axes([0.972,0.6,0.008,0.26]); cb=fig.colorbar(mpl.cm.ScalarMappable(norm=mpl.colors.Normalize(-1,1),cmap=CM),cax=cax,ticks=[-1,0,1])
-cb.ax.tick_params(labelsize=6,length=2,pad=1); cb.outline.set_linewidth(0.4); cax.set_title('$s$',fontsize=6.5,pad=2)
+cb.ax.tick_params(labelsize=7.7,length=2,pad=1); cb.outline.set_linewidth(0.4); cax.set_title('$s$',fontsize=7.7,pad=2)
 fig.savefig('../figures/Fig8_topology.png',dpi=300); fig.savefig('../figures/Fig8_topology.pdf'); print('ok')

@@ -6,7 +6,7 @@ d=pd.read_csv(f'{B}/bench_raw.csv'); o=pd.read_csv(f'{B}/bench_test2d_opt.csv');
 d=d.merge(o[['dim','split','family','inst','noise','PBGIA_opt']],on=['dim','split','family','inst','noise'],how='left'); CST=json.load(open(f'{B}/bench_constants.json')); gap=pd.read_csv(f'{B}/bench_gap.csv')
 def methods(dim):
     c=CST[str(dim)]['constants']; g=CST[str(dim)]['gauss_sigma']
-    L=['PBGIA, no calibration','Crofton (2D) / marching cubes (3D), calibrated','Gaussian + marching squares / cubes, calibrated','median filter + Crofton / marching cubes, calibrated']
+    L=['PBGIA (constants from walls, disks, spheres)','Crofton (2D) / marching cubes (3D), calibrated','Gaussian + marching squares / cubes, calibrated','median filter + Crofton / marching cubes, calibrated']
     if dim==2: return [(L[0],'PBGIA_opt',1,'pbgia','o',True),(L[1],'crofton',c['crofton_cal'],'conv','^',True),(L[2],g,c['gauss_cal'],'smooth','s',True),(L[3],'median_crofton',c['median_crofton_cal'],'smooth','D',False)]
     return [(L[0],'PBGIA',1,'pbgia','o',True),(L[1],'mc',c['mc_cal'],'conv','^',True),(L[2],g,c['gauss_cal'],'smooth','s',True),(L[3],'median_mc',c['median_mc_cal'],'smooth','D',False)]
 fams={2:['disk','ellipse','stadium','ring','flower','pair','near_touch'],3:['sphere','ellipsoid','capsule','torus','bumpy','pair','near_touch']}
@@ -30,9 +30,9 @@ for row,dim in enumerate((2,3)):
     label(a,'ac'[row]); label(b,'bd'[row])
 h_,l_=fig.axes[0].get_legend_handles_labels(); fig.legend(h_,l_,loc='outside upper center',ncol=2,columnspacing=1.0,handletextpad=0.2)
 e=fig.add_subplot(gs[2,:]); g=gap.groupby('gap').agg(p=('e_opt','mean'),ps=('e_opt','std'),c=('e_crofton','mean'),cs=('e_crofton','std'),conn=('connected','mean')).reset_index()
-e.axvspan(0,g[g.conn>0].gap.max()+0.125,color=C['grid'],alpha=0.9,lw=0); e.text(0.05,-0.6,'raster\nmerges',fontsize=6.5,va='top')
+e.axvspan(0,g[g.conn>0].gap.max()+0.125,color=C['grid'],alpha=0.9,lw=0); e.text(0.05,0.45,'raster merges',fontsize=7,va='bottom',ha='left')
 e.errorbar(g.gap,g.p,yerr=g.ps,fmt='o-',color=C['pbgia'],ms=3,capsize=1.2,elinewidth=0.6,label='PBGIA')
 e.errorbar(g.gap,g.c,yerr=g.cs,fmt='^-',color=C['conv'],ms=3,capsize=1.2,elinewidth=0.6,label='Crofton, raw')
-e.axhline(0,color=C['theory'],lw=0.7); e.axvline(2.0,color=C['theory'],ls='--',lw=0.8); e.text(2.1,-6.5,'gap $\\approx 2a$:\nlevel sets merge below',fontsize=6.5)
-e.set(xlabel='gap between two disks of radius 12 (pixels)',ylabel='perimeter error (%)',xlim=(0,8.2)); e.legend(loc='lower right'); label(e,'e')
+e.axhline(0,color=C['theory'],lw=0.7); e.axvline(2.0,color=C['theory'],ls='--',lw=0.8); e.text(2.1,-6.5,'gap $\\approx 2a$:\nlevel sets merge below',fontsize=7)
+e.set(xlabel='gap between two disks of radius 12 (pixels)',ylabel='perimeter error (%)',xlim=(0,8.2),ylim=(-10,1.6)); e.legend(loc='lower right'); label(e,'e')
 save(fig,'Fig5_benchmark',OUT); print('ok')

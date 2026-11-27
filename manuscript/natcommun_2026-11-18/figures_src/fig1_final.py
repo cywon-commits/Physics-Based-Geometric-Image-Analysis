@@ -16,9 +16,9 @@ def rbox(x,y,w,h,fc='#f5f7fb',ec='none',r=0.012,z=-4):
 def arr(p0,p1,lw=1.1,c=NAVY,ms=8,style='-|>'):
     ov.add_patch(FancyArrowPatch(p0,p1,arrowstyle=style,mutation_scale=ms,color=c,lw=lw,transform=ov.transAxes,zorder=5,shrinkA=0,shrinkB=0))
 def step(x,y,k,title,sub):
-    ov.text(x,y,str(k),fontsize=6.5,fontweight='bold',color='white',ha='center',va='center',bbox=dict(boxstyle='circle,pad=0.22',fc=NAVY,ec='none'))
-    ov.text(x+0.016,y,title,fontsize=7.2,fontweight='bold',color=NAVY,va='center')
-    if sub: ov.text(x-0.008,y-0.045,sub,fontsize=6.3,color='#33384a',va='center')
+    ov.text(x,y,str(k),fontsize=7.84,fontweight='bold',color='white',ha='center',va='center',bbox=dict(boxstyle='circle,pad=0.22',fc=NAVY,ec='none'))
+    ov.text(x+0.016,y,title,fontsize=8.06,fontweight='bold',color=NAVY,va='center')
+    if sub: ov.text(x-0.008,y-0.045,sub,fontsize=7.84,color='#33384a',va='center')
 
 
 import io
@@ -38,7 +38,7 @@ bm,_=nq.stadium(n=110,R=15,L=30,theta=30); bvr,bvc,bs=nq.generate_field(bm,nstep
 # ---------------------------------------------------------------- panel a
 Y0=0.455; HA=0.535
 rbox(0.008,Y0,0.984,HA)
-ov.text(0.016,Y0+HA-0.012,'a',fontsize=9,fontweight='bold',va='top')
+ov.text(0.016,Y0+HA-0.012,'a',fontsize=10.08,fontweight='bold',va='top')
 yt=Y0+HA-0.04
 # 1 binary image
 step(0.045,yt,1,'Binary image','pixels $f_i=\\pm1$')
@@ -58,22 +58,22 @@ def draw_field(ax):
             ff=1.0 if m[i,j] else -1.0; pos.append((j+0.5,n-1-i+0.5,0.25*ff)); vec.append(np.array([0,0,ff])); col.append('#d9534f' if ff>0 else '#5b8bd0')
     spins(ax,vec,pos,col,L=1.5,r=0.16,lw=0.9)
 place(render3d(draw_field),[0.205,Y0+0.07,0.20,0.31])
-arr((0.408,Y0+0.23),(0.438,Y0+0.23)); ov.text(0.423,Y0+0.275,'$\\mathbf{n}\\leftarrow\\frac{\\mathbf{H}}{|\\mathbf{H}|}$',fontsize=7,ha='center',color=NAVY)
+arr((0.408,Y0+0.23),(0.438,Y0+0.23)); ov.text(0.423,Y0+0.275,'$\\mathbf{n}\\leftarrow\\frac{\\mathbf{H}}{|\\mathbf{H}|}$',fontsize=7.84,ha='center',color=NAVY)
 # 3 spin texture
-step(0.45,yt,3,'Spin texture $\\mathbf{n}=(\\mathbf{v},s)$','walls rotate; $\\mathbf{v}$ follows the inward normal')
+step(0.45,yt,3,'Spin texture $\\mathbf{n}=(\\mathbf{v},s)$','walls rotate; $\\mathbf{v}$ along inward normal')
 def draw_tex(ax):
     setup3d(ax,n,zoom=1.0); floor(ax,n); cone_texture(ax,vr,vc,s,n,sat=0.85,L=1.2,r=0.36)
 place(render3d(draw_tex),[0.44,Y0+0.06,0.275,0.36])
-ov.text(0.578,Y0+0.035,'$\\mathbf{H}_v=J\\!\\sum\\mathbf{v}_j+D\\nabla s,\\quad H_s=J\\!\\sum s_j+hf$',fontsize=6.4,ha='center',color='#33384a')
+ov.text(0.578,Y0+0.035,'$\\mathbf{H}_v=J\\!\\sum\\mathbf{v}_j+D\\nabla s,\\quad H_s=J\\!\\sum s_j+hf$',fontsize=7.84,ha='center',color='#33384a')
 # bus to readouts
 xb=0.745; ys=[Y0+0.405,Y0+0.245,Y0+0.085]
 ov.plot([0.718,xb],[Y0+0.23,Y0+0.23],color=NAVY,lw=1.1,transform=ov.transAxes)
 ov.plot([xb,xb],[ys[-1],ys[0]],color=NAVY,lw=1.1,transform=ov.transAxes,solid_capstyle='round')
 step(0.775,yt,4,'Readouts',None)
-titles=[('Extent','$\\hat P=\\sum\\frac{1}{2}|\\nabla s|/m(\\varphi,\\kappa)$'),('Orientation','$q_\\sigma=G_\\sigma\\!*\\!(\\mathbf{v}\\mathbf{v}^{\\mathsf{T}})$\ncharges $k\\in\\frac{1}{2}\\mathbb{Z}$'),('Topology','$Q=\\chi(\\{s>0\\})$')]
+titles=[('Extent','$\\hat P=\\sum\\frac{1}{2}|\\nabla s|$\n$\\quad\\;/\\,m(\\varphi,\\kappa)$'),('Orientation','$q_\\sigma=G_\\sigma\\!*\\!(\\mathbf{v}\\mathbf{v}^{\\mathsf{T}})$\ncharges $k\\in\\frac{1}{2}\\mathbb{Z}$'),('Topology','$Q=\\chi(\\{s>0\\})$')]
 for y,(t_,eq) in zip(ys,titles):
     arr((xb,y),(0.77,y)); rbox(0.772,y-0.068,0.215,0.128,fc='white',ec='#d5dbe8',z=-3)
-    ov.text(0.862,y+0.03,t_,fontsize=6.9,fontweight='bold',color=NAVY,va='center'); ov.text(0.862,y-0.022,eq,fontsize=5.9,va='center',linespacing=1.5)
+    ov.text(0.862,y+0.03,t_,fontsize=8.4,fontweight='bold',color=NAVY,va='center'); ov.text(0.862,y-0.022,eq,fontsize=7.84,va='center',linespacing=1.5)
 # extent icon: TV ridge in 3D
 w=tv_density(bs)/m_of_k(curvature(bs),2); w=ndi.gaussian_filter(ndi.zoom(w[15:95,15:95],0.6,order=1),1.1); nn_=w.shape[0]
 RP=mpl.colors.LinearSegmentedColormap.from_list('rp',['#f3f0f7','#c9a7d8','#7b3fa0','#3a0f5c'])
@@ -98,9 +98,9 @@ from dirscale import qfield,defect_list
 yb=0.035; hb=0.335; ytit=yb+hb+0.03
 xs=[0.012,0.262,0.512,0.762]; wp=0.226
 def ptitle(x,l,t,sub):
-    ov.text(x,ytit,l,fontsize=9,fontweight='bold',va='center')
-    ov.text(x+0.022,ytit,t,fontsize=7.2,fontweight='bold',color=NAVY,va='center')
-    ov.text(x+0.022,ytit-0.032,sub,fontsize=6.2,color='#33384a',va='center')
+    ov.text(x,ytit,l,fontsize=10.08,fontweight='bold',va='center')
+    ov.text(x+0.022,ytit,t,fontsize=8.06,fontweight='bold',color=NAVY,va='center')
+    ov.text(x+0.022,ytit-0.032,sub,fontsize=7.84,color='#33384a',va='center')
 for x in xs: rbox(x,yb-0.012,wp+0.004,hb+0.075,fc='#f7f8fb',ec='#e1e5ee',z=-4)
 # b extent: readout density as a ridge in perspective
 from scipy.integrate import quad
@@ -116,7 +116,7 @@ def draw_b(e):
     e.plot_surface(Xe,Ye,wb[::-1],cmap=RP,rstride=1,cstride=1,linewidth=0,antialiased=True,vmin=0,vmax=np.percentile(wb,99.5),zorder=1)
 place(render3d(draw_b,figsize=(3.0,2.6)),[xs[0]+0.004,yb+0.035,wp-0.004,hb-0.03])
 ptitle(xs[0],'b','Extent','wall density $\\frac{1}{2}|\\nabla s|/m(\\varphi,\\kappa)$')
-ov.text(xs[0]+0.012,yb+0.012,f'$\\hat P={wv.sum():.1f}$   exact $P={P:.1f}$',fontsize=6.3,color='#33384a')
+ov.text(xs[0]+0.012,yb+0.012,f'$\\hat P={wv.sum():.1f}$   exact $P={P:.1f}$',fontsize=7.84,color='#33384a')
 # c orientation: projective director of v, angle-coded
 def angimg(q,tr,gain=1.0):
     ph=(np.angle(q)/2)%np.pi; coh=np.clip(gain*np.abs(q)/np.percentile(np.abs(q),97),0,1)
@@ -154,16 +154,16 @@ DEF=[d_ for d_ in defect_list(q3,3) if tr3[int(d_[0]),int(d_[1])]>1e-6*tr3.max()
 for r,c,k in DEF:
     ad.plot(c,r,'^' if k>0 else 'v',ms=8,mfc='#d6453d' if k>0 else '#2f63c4',mec='white',mew=0.9,zorder=5)
     dx,dy,ha=((9,0,'left') if r<30 else ((0,12,'center') if k<0 else (0,10,'center')))
-    ad.text(c+dx,r+dy,'$+\\frac{1}{2}$' if k>0 else '$-\\frac{1}{2}$',fontsize=7,color='#d6453d' if k>0 else '#2f63c4',ha=ha,va='center',fontweight='bold',bbox=dict(boxstyle='round,pad=0.1',fc='white',ec='none',alpha=0.85))
+    ad.text(c+dx,r+dy,'$+\\frac{1}{2}$' if k>0 else '$-\\frac{1}{2}$',fontsize=7.84,color='#d6453d' if k>0 else '#2f63c4',ha=ha,va='center',fontweight='bold',bbox=dict(boxstyle='round,pad=0.1',fc='white',ec='none',alpha=0.85))
 noaxis(ad); ad.set_xlim(8,102); ad.set_ylim(98,4)
-ptitle(xs[2],'d','Defects','ends $+\\frac{1}{2}$, branch point $-\\frac{1}{2}$, $\\sigma=3$')
+ptitle(xs[2],'d','Defects','ends $+\\frac{1}{2}$, branch $-\\frac{1}{2}$')
 # e topology: degree per object in perspective
 TZ=np.load('../data/revision2/fig1_topology.npz',allow_pickle=True); tm,tvr,tvc,ts=TZ['m'],TZ['vr'],TZ['vc'],TZ['s']; nt=ts.shape[0]
 def draw_e(ax):
     setup3d(ax,nt,zoom=1.1,elev=40); floor(ax,nt); texture_spins(ax,tvr,tvc,ts,nt,stride=2,L=1.25,r=0.36)
     for (i,j,lab) in TZ['labels']: ax.text(float(j),nt-1-float(i)+0.5,2.4,lab,fontsize=13,fontweight='bold',color=NAVY,ha='center',va='bottom',zorder=30,bbox=dict(boxstyle='round,pad=0.18',fc='white',ec='#c9cfdd',lw=0.6,alpha=0.92))
 place(render3d(draw_e,figsize=(3.2,2.8)),[xs[3]+0.012,yb+0.04,wp-0.02,hb-0.04])
-ptitle(xs[3],'e','Topology','each domain contributes its $\\chi$')
-ov.text(xs[3]+0.012,yb+0.012,'$Q=1+0-1=0=\\chi(\\{s>0\\})$',fontsize=6.3,color='#33384a')
+ptitle(xs[3],'e','Topology','each domain adds its $\\chi$')
+ov.text(xs[3]+0.012,yb+0.012,'$Q=1+0-1=\\chi(\\{s>0\\})$',fontsize=7.84,color='#33384a')
 fig.patch.set_facecolor('white')
 fig.savefig('../figures/Fig1_concept_v2.png',dpi=300); fig.savefig('../figures/Fig1_concept_v2.pdf'); print('ok')
