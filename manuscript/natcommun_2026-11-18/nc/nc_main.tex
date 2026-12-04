@@ -18,7 +18,7 @@
 \usepackage{xurl}
 \usepackage{xr-hyper}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\hypersetup{pdftitle={Reading image geometry and topology from the magnetization a binary image induces},pdfauthor={Changyeon Won}}
+\hypersetup{pdftitle={Reading image geometry and topology from the magnetization a binary image induces},pdfauthor={Suhwan Yoo, Hee Young Kwon, Jeehoon Choi, Chaeyeon Kim and Changyeon Won}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,\nolinkurl{#1}}}
 \externaldocument[S-]{nc_si}
 \onehalfspacing
@@ -31,7 +31,7 @@
 \newcommand{\Sn}{\mathbb S}
 % ---- author-to-complete markers: one style (red frame, yellow fill), counted in the log
 \definecolor{todo}{RGB}{200,0,0}
-\newif\ifsubmission \submissionfalse   % set \submissiontrue for the submission build: any remaining box is an error
+\newif\ifsubmission \submissiontrue   % set \submissiontrue for the submission build: any remaining box is an error
 \newcounter{humanbox}
 \newtcolorbox{authorboxinner}{colback=yellow!22,colframe=todo,boxrule=1.2pt,arc=1mm,left=2mm,right=2mm,top=1mm,bottom=1mm,
   fonttitle=\bfseries\small,title={AUTHOR TO COMPLETE / CONFIRM}}
@@ -50,24 +50,22 @@
 \begin{center}
 {\LARGE\bfseries Reading image geometry and topology from the magnetization a binary image induces\par}
 \vspace{1em}
-{\large Changyeon Won$^{1,*}$\par}
+{\large Suhwan Yoo$^{1}$, Hee Young Kwon$^{1}$, Jeehoon Choi$^{1}$, Chaeyeon Kim$^{1}$ and Changyeon Won$^{1,*}$\par}
 \vspace{0.5em}
 {\small $^1$Department of Physics, Kyung Hee University, Seoul 02447, Republic of Korea\\
-$^*$Corresponding author. E-mail: cywon@khu.ac.kr\par}
+$^*$Corresponding author. E-mail: cywon@khu.ac.kr\\
+ORCID: S.Y.\ 0009-0005-9301-7390; H.Y.K.\ 0000-0002-8158-4110; C.W.\ 0000-0001-5987-7411\par}
 \end{center}
-\begin{authorbox}
-Add any co-authors, their affiliations and ORCID iDs (Nature Communications requires ORCID for the corresponding author). Confirm the postal code and the corresponding-author e-mail. The title has 12 words (limit 15).
-\end{authorbox}
 
 \section*{Abstract}
-A magnet in a field reveals the field's shape: where the field reverses, the magnetization turns. A binary image acts as a field on unit-vector spins updated by an alignment rule. Closed equations for its fixed points predict a sign rule that removes small-scale noise, lengths and areas with constants fixed on walls, disks and spheres, a projective director whose half-integer charge is conserved across scales, and an integer degree equal to the Euler characteristic of the generated domain where its walls saturate. Lattice symmetry splits the residual anisotropy into an even part, which extent averages out, and an odd part, which biases directions and is largely removed by an isotropic stencil. On shapes of known geometry the readout, not fitted to them, is more accurate than calibrated estimators in two dimensions, matches them in three and is the most accurate under noise; without training it counts cell nuclei about as accurately as a tuned threshold pipeline.
+A magnet in a field reveals the field's shape: where the field reverses, the magnetization turns. A binary image acts as a field on unit-vector spins updated by an alignment rule. Closed equations for its fixed points predict a sign rule that removes small-scale noise, lengths and areas with constants fixed on walls, disks and spheres, a projective director whose half-integer charge is conserved across scales, and an integer degree equal to the Euler characteristic where the walls saturate. Lattice symmetry splits the residual anisotropy into an even part, which extent averages out, and an odd part, which biases directions and which an isotropic stencil largely removes. On shapes of known geometry the unfitted readout outperforms calibrated estimators in two dimensions and matches them in three. In magnetic micrographs it assigns unit degree to every skyrmion, finds stripe ends and branch points as half-integer defects, and tracks growing domain perimeters.
 
 \section*{Introduction}
 A ferromagnet placed in a nonuniform field reveals the shape of that field. Where the field reverses, the magnetization must turn, and the turning region---a domain wall---follows the contour of the reversal. The wall carries more than position. Its transverse magnetization points across the contour, its extent grows with the contour's length, and the way the magnetization wraps the sphere of directions counts the enclosed domains\cite{Mermin1979,Nagaosa2013}. If an image were read as such a field, the magnetization it induces could provide a single, analyzable representation of the image's geometry, orientation and topology.
 
 Image geometry is usually obtained piece by piece. Lengths come from contour tracing or Crofton counting, areas from marching cubes\cite{Lorensen1987} or digital-surface measures\cite{Lachaud2022}, orientations from structure tensors\cite{Bigun1991,DiZenzo1986}, and connectivity from Euler analysis\cite{Hacquard2024}. Each tool is efficient, but each starts again from the raw raster, and their accuracies, failure modes and parameter dependences are not connected by a common principle. Diffuse-interface measures of boundary extent\cite{Modica1987,Allen1979,Chan2001} and total-variation functionals\cite{Rudin1992} rest on related intuitions, and magnetic analogies have been used to count objects\cite{Park2024AMT}, to compute Euler characteristics\cite{Moon2025SR} and to analyze fingerprint defects\cite{Park2025iScience}. In these works the image was mapped onto the initial spins and relaxed approximately; because the quantities sought were topological, neither the precise field nor an exact minimization mattered. Metric readouts such as lengths, areas and orientations depend on both, and require knowing how wide the walls are, how accurate a measurement is, and when the field departs from the input.
 
-Here we treat the alignment rule itself as the physical system. We show that, although it admits no energy function, its fixed points obey closed equations and every geometric readout follows from an identifiable mechanism. Wall widths obey a scaling law in which the chiral coupling acts as a nonconservative force. An exact sign rule makes the field a filter with a sharp size threshold. The coarea formula and lattice symmetry turn the field's total variation into a measure of boundary extent whose constants come from planar walls and one curvature law, not from the shapes being measured. The same symmetry separates the lattice anisotropy into an even part, which affects extent, and an odd part, which biases directions, and each part is traced to one operator of the discretization. A projective average of the transverse spin yields a director field whose half-integer charge is conserved when the observation scale changes, and, where the walls saturate, Hopf's theorem identifies the spin degree with the Euler characteristic of the generated domain. We confirm each prediction numerically and on a benchmark with exact geometry, test the readouts on annotated images of cell nuclei, and show that the same theory predicts where the method must fail and how fast the generator converges. We call the method physics-based geometric image analysis (PBGIA).
+Here we treat the alignment rule itself as the physical system. We show that, although it admits no energy function, its fixed points obey closed equations and every geometric readout follows from an identifiable mechanism. Wall widths obey a scaling law in which the chiral coupling acts as a nonconservative force. An exact sign rule makes the field a filter with a sharp size threshold. The coarea formula and lattice symmetry turn the field's total variation into a measure of boundary extent whose constants come from planar walls and one curvature law, not from the shapes being measured. The same symmetry separates the lattice anisotropy into an even part, which affects extent, and an odd part, which biases directions, and each part is traced to one operator of the discretization. A projective average of the transverse spin yields a director field whose half-integer charge is conserved when the observation scale changes, and, where the walls saturate, Hopf's theorem identifies the spin degree with the Euler characteristic of the generated domain. We confirm each prediction numerically and on a benchmark with exact geometry, test the readouts on magnetic microscopy images and annotated images of cell nuclei, and show that the same theory predicts where the method must fail and how fast the generator converges. We call the method physics-based geometric image analysis (PBGIA).
 
 \section*{Results}
 \subsection*{A binary image as a magnetic field}
@@ -82,7 +80,7 @@ where NN are the $2d$ axial neighbors and $G$ is the centered difference. We use
 
 Four exact symmetries constrain the fixed points instead. Rescaling $(J,D,h)$ by a positive constant leaves the update unchanged, so only $h/J$ and $D/J$ matter. The update is covariant under the lattice point group ($C_{4v}$ in 2D, $O_h$ in 3D). The inside--outside symmetry $(f,s,\vv)\to-(f,s,\vv)$ treats objects and holes of the same shape identically. Finally, because $H_s$ does not contain $\vv$, the chirality symmetry $(D,\vv)\to(-D,-\vv)$ holds at fixed $(f,s)$: the scalar field and every readout built from it depend on $D$ only through $cD$, where $c$ is the wall chirality. This covariance also holds for a reciprocal chiral energy; what distinguishes the nonreciprocal rule is the asymmetry of the coupling blocks and, as shown next, its effect on the wall profile.
 
-Three settings recur below. The benchmark readouts use $h/J=1.5$ in 2D and $h/J=2$ in 3D, selected on training shapes (Methods). For directions, the centered difference $G$ of the chiral term is replaced by a transversely averaged one (the isotropic chiral stencil introduced below). For the cell images, the sites are updated in a red-black order. Neither variant changes the fixed-point theory, and Table~\ref{tab:tasks} lists the setting used for each task.
+Three settings recur below. The benchmark readouts use $h/J=1.5$ in 2D and $h/J=2$ in 3D, selected on training shapes (Methods). For directions, the centered difference $G$ of the chiral term is replaced by a transversely averaged one (the isotropic chiral stencil introduced below). For the cell images, the sites are updated in a red-black order. Neither variant changes the fixed-point theory, and the Discussion lists the setting used for each task.
 
 \begin{figure}[t]
 \centering\includegraphics[width=\linewidth]{figures/Fig1_concept_v2.pdf}
@@ -198,9 +196,6 @@ k(\Gamma)=\frac1{4\pi}\oint_\Gamma\dd\arg q_\sigma\in\tfrac12\mathbb Z ,
 so defects carry half-integer charges, as in images of nematic and active-nematic textures\cite{Li2024SM,Ren2024PRR}. Defects are the zeros of $q_\sigma$, where the eigenvalue gap of $T_\sigma$ closes and no orientation can be assigned. Near a generic zero, $q_\sigma\simeq\alpha_+z+\alpha_-\bar z$ with $z=x+iy$, and the charge is $+\tfrac12$ if $|\alpha_+|>|\alpha_-|$ and $-\tfrac12$ otherwise. On the lattice, plaquette charges are exact multiples of $\tfrac12$ and sum exactly to the winding along any boundary, so charge conservation is not an approximation. The director charge must be distinguished from the degree discussed below: projectivization forgets which side of a wall is inside, so an object and a hole of the same shape give the same $T_\sigma$, and director charges cannot recover the Euler characteristic, which the oriented spin field does (Supplementary Note~\ref{S-app:topology}).
 
 Because $\{q_\sigma\}$ is a linear scale space of a complex field, the Gaussian window $\sigma$ obeys one exact law, two laws that are exact for reference fields of unit amplitude, and one statistical law (Supplementary Note~\ref{S-sec:theory}). (i) Net charge in a fixed region cannot change with $\sigma$ as long as $q_\sigma\neq0$ on its boundary, so defects appear and disappear in neutral pairs or cross the boundary. (ii) Around an isolated core of a unit-amplitude field, $|q_\sigma|=F(r/\sigma)$ with $F(\rho)=\sqrt{\pi/8}\,\rho\,e^{-\rho^2/4}[I_0(\rho^2/4)+I_1(\rho^2/4)]$. (iii) A $\pm\tfrac12$ pair at distance $d$ in a unit-amplitude field annihilates at $\sigma_c=0.4413\,d$; amplitude variations shift this constant (a Gaussian envelope of width $d/2$ gives $0.5\,d$), so it is a reference value to be tested on real textures. (iv) For an orientationally random texture, the defect density is $1/4\pi\sigma^2$, with no adjustable constant\cite{Berry2000}.
-\begin{authorbox}
-Confirm in ref.~\citenum{Berry2000} the density of phase singularities used in (iv) and its assumptions (isotropic Gaussian field; density $\langle k^2\rangle/4\pi$ with $\langle k^2\rangle=1/\sigma^2$ for a Gaussian window; derivation in Supplementary Note~\ref{S-subsec:scale}).
-\end{authorbox}
 
 All four laws are borne out (Fig.~\ref{fig:defects}). On a texture with four prescribed disclinations, PBGIA finds exactly those four, with correct signs, for $6\le\sigma\le14$. The close pair ($d=40$) annihilates between $\sigma=16$ and $18$ (predicted $17.7$), and the far pair ($d=110$) between $40$ and $50$ (predicted $48.5$), while the net charge stays zero. The core law holds to within $0.03$ at every window.
 
@@ -279,9 +274,6 @@ Object count, cell nuclei & sign rule, no training & $\mathbf{15.2}\%$ & tuned t
 \end{table}
 
 Natural extensions include director defects in three dimensions, classified by $\pi_1(\RP^2)$ and $\pi_2(\RP^2)$, generators with tunable wall width, and measured partial-volume data.
-\begin{authorbox}
-Confirm the list of limitations above: only the authors know what was not done. Add any omitted limitation.
-\end{authorbox}
 
 \section*{Methods}
 \subsection*{Generator}
@@ -310,46 +302,30 @@ In 2D, each plaquette is split into two triangles and $Q_2=\sum\Omega_\triangle/
 
 \subsection*{Cell nuclei}
 We used the StarDist subset\cite{Schmidt2018} of BBBC038 (stage-1 training images of the 2018 Data Science Bowl, CC0\cite{Caicedo2019}): 447 training and 50 test fluorescence images ($256^2$ to $520\times696$ pixels) with one label per annotated nucleus. Intensity levels were estimated per image as in the grayscale tests (medians of the two Otsu classes of a copy smoothed with $\sigma=1$ pixel), and the continuous source is $h(2g-1)$ with $g$ the clipped normalized intensity. The binary source is the Otsu mask of the raw image. Images were padded with eight pixels of background, so that nuclei cut by the border remain closed. PBGIA fields used 30 red-black sweeps. Objects are connected components of $\{s>0\}$; for the comparators, of the thresholded image. The comparator's smoothing ($\sigma\in\{0,0.5,1,1.5,2,3\}$) and minimum object size ($0$--$80$ pixels) minimized the mean relative count error on the training images. Missed nuclei are annotated nuclei not overlapped by any object. Added noise is Gaussian with standard deviation $0.1$ or $0.2$ of the per-image contrast, with a fixed seed per image.
-\begin{authorbox}
-Confirm on the data release pages and in refs.~\citenum{Caicedo2019,Schmidt2018}: the StarDist subset of BBBC038v1, its 447/50 training/test split, and the CC0 license.
-\end{authorbox}
 
 \subsection*{Magnetic images}
 Sources, preprocessing and controls are given in Supplementary Note~\ref{S-sec:methods}.
 
 \subsection*{Use of artificial intelligence tools}
-Claude (Anthropic; Claude Opus 5.5, November 2026) was used to derive and check analytic results, to write the analysis and plotting code, to run numerical tests and to draft and edit the text; OpenAI Codex (GPT-6, November 2026) was used to write computation scripts and to draft text. The authors verified all content and take full responsibility for it. No AI tool generated or altered image data.
+Claude (Anthropic; Claude Opus 5.5 and Claude Fable 5.2, November--December 2026) was used to derive and check analytic results, to write the analysis and plotting code, to run numerical tests and to draft and edit the text; OpenAI Codex (GPT-6, November 2026) was used to write computation scripts and to draft text. The authors verified all content and take full responsibility for it. No AI tool generated or altered image data.
 
 \section*{Data availability}
-The data generated in this study are available at \url{https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis} and will be archived at \fillin{Zenodo DOI}.
-\begin{confirmbox}
+The data generated in this study are available at \url{https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis} and are archived at Zenodo (\url{https://doi.org/10.5281/zenodo.24706820}). Source data are provided with this paper.
 Third-party data: the photographs in Supplementary Fig.~\ref{S-fig:level} are images \#08 and \#16 of the Kodak Lossless True Color Image Suite (PhotoCD PCD0992), released by Eastman Kodak for unrestricted use; the cell images are the StarDist subset\cite{Schmidt2018} of BBBC038v1 from the Broad Bioimage Benchmark Collection\cite{Caicedo2019} (CC0); the Lorentz micrograph is distributed with the SkyrmNet demonstration code\cite{McCray2024} (MIT license); the stripe-domain images are taken from Fig.~3a of ref.~\citenum{Kronseder2015} (CC-BY 4.0); the labyrinth image is part of the data set of ref.~\citenum{Zhao2026} (CC-BY 4.0); the Kerr sequences are distributed with KerrPy\cite{KerrPy} (GPL-3.0).
-\end{confirmbox}
-\begin{authorbox}
-(1) Create a Zenodo (or Figshare) archive of the repository release and insert the DOI. (2) Nature Communications expects a Source Data file for the plotted data; the CSV files in \texttt{data/revision2/} can be assembled into it. (3) Confirm that reuse of the GPL-3.0 Kerr images in a figure is acceptable to the journal, or obtain permission from the KerrPy author.
-\end{authorbox}
 
 \section*{Code availability}
-All code, including the generator, readouts, benchmark and figure scripts, is available at \url{https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis} 
-under release tag \fillin{tag} (archive DOI \fillin{Zenodo DOI}).
+All code, including the generator, readouts, benchmark and figure scripts, is available at \url{https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis} and is archived at Zenodo (\url{https://doi.org/10.5281/zenodo.24706820}).
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
 
 \section*{Acknowledgements}
-\begin{confirmbox}
-This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government (NRF-2023R1A2C1006050). We thank the authors of refs.~\citenum{McCray2024,Zhao2026,KerrPy} for making their experimental images openly available.
-\end{confirmbox}
-\begin{authorbox}
-Confirm the ministry and grant number against the grant agreement. Add other funding sources, computing resources and people to thank.
-\end{authorbox}
+This research was supported by the National Research Foundation (NRF) of Korea funded by the Korean Government (NRF-2023R1A2C1006050) and by the National Research Foundation of Korea (Grant No.\ RS-2026-25570949). This research was supported by the BK21 FOUR (Fostering Outstanding Universities for Research) funded by the Ministry of Education (MOE, Korea) and National Research Foundation of Korea (NRF). We thank the authors of refs.~\citenum{McCray2024,Zhao2026,KerrPy} for making their experimental images openly available.
 
 \section*{Author contributions}
-\begin{authorbox}
-Write the contribution statement for every author using initials (for example, ``C.W.\ conceived the study, developed the theory, performed the calculations and wrote the manuscript.'').
-\end{authorbox}
+S.Y.\ and C.W.\ conceived and designed the study, developed the theoretical framework, performed the calculation, conducted the research, and wrote the manuscript. H.Y.K., J.C.\ and C.K.\ critically reviewed the research and provided constructive feedback on the manuscript. All authors read and approved the final version of the manuscript.
 
 \section*{Competing interests}
-The authors declare no competing interests. \fillin{confirm}
+The authors declare no competing interests.
 
 \end{document}

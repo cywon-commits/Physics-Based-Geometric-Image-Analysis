@@ -3,7 +3,9 @@
   "upload_type": "software",
   "description": "Code, numerical results, figure scripts and manuscript sources for physics-based geometric image analysis (PBGIA): a binary image acts as a field on unit-vector spins, and the fixed points of a local alignment rule give boundary extent, normals, a projective director with half-integer defects, and an integer degree equal to the Euler characteristic. Includes the installable Python package <code>pbgia</code>, the benchmark with exact geometry, and the scripts and data behind every figure and number of the manuscript. Third-party images keep their own licenses; see THIRD_PARTY_NOTICES.md.",
   "creators": [
-    {"name": "Won, Changyeon", "affiliation": "Department of Physics, Kyung Hee University, Seoul, Republic of Korea"}
+    {"name": "Won, Changyeon", "affiliation": "Department of Physics, Kyung Hee University, Seoul, Republic of Korea", "orcid": "0000-0001-5987-7411"},
+    {"name": "Kwon, Hee Young", "orcid": "0000-0002-8158-4110"},
+    {"name": "Yoo, Suhwan", "affiliation": "Department of Physics, Kyung Hee University, Seoul, Republic of Korea", "orcid": "0009-0005-9301-7390"}
   ],
   "license": "MIT",
   "access_right": "open",

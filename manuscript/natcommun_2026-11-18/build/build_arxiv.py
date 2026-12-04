@@ -33,11 +33,7 @@ pre=re.sub(r'^% Nature Communications.*\n','% arXiv version: main text followed 
 
 
 # ---- arXiv-only: no Zenodo archive yet (journal source keeps these boxes)
-_old1=' and will be archived at \\fillin{Zenodo DOI}.'
-_old2=re.search(r'\\begin\{authorbox\}\n\(1\) Create a Zenodo.*?\\end\{authorbox\}\n',body,re.S)
-_old3=' \nunder release tag \\fillin{tag} (archive DOI \\fillin{Zenodo DOI}).'
-assert body.count(_old1)==1 and _old2 and body.count(_old3)==1
-body=body.replace(_old1,'.').replace(_old2.group(0),'').replace(_old3,'.')
+
 # ---- SI body
 sb=s.split('\\maketitle',1)[1]
 sb=sb.rsplit('\\end{document}',1)[0]
@@ -70,7 +66,7 @@ sitoc=r'''
 \vspace{0.5em}
 {\large Reading image geometry and topology from the magnetization a binary image induces\par}
 \vspace{0.3em}
-{\normalsize Changyeon Won\par}
+{\normalsize Suhwan Yoo, Hee Young Kwon, Jeehoon Choi, Chaeyeon Kim and Changyeon Won\par}
 \end{center}
 \vspace{1em}
 '''

@@ -7,9 +7,17 @@ authors:
     given-names: Changyeon
     affiliation: "Department of Physics, Kyung Hee University, Seoul, Republic of Korea"
     email: cywon@khu.ac.kr
+    orcid: "https://orcid.org/0000-0001-5987-7411"
+  - family-names: Kwon
+    given-names: Hee Young
+    orcid: "https://orcid.org/0000-0002-8158-4110"
+  - family-names: Yoo
+    given-names: Suhwan
+    affiliation: "Department of Physics, Kyung Hee University, Seoul, Republic of Korea"
+    orcid: "https://orcid.org/0009-0005-9301-7390"
 version: 0.1.0
-date-released: 2026-11-27
-doi: 10.5281/zenodo.24576772
+date-released: 2026-12-01
+doi: 10.5281/zenodo.24706820
 license: MIT
 repository-code: "https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis"
 keywords:
