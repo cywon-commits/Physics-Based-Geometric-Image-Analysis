@@ -1,0 +1,73 @@
+image,method,sigma,local_rot_err,gt_err,n_defects
+Curved strata (synthetic),cont_w1,2,0.30599540878988557,0.5240340828849583,0
+Curved strata (synthetic),cont_w1,4,0.29190558160010033,0.31554209693612295,0
+Curved strata (synthetic),cont_w1,8,0.26790831650095304,0.2336954195983734,0
+Curved strata (synthetic),cont_w1,16,0.2079690785609173,1.9888973664044642,0
+Curved strata (synthetic),cont_w1_iso,2,0.03241800611229985,0.37340971494733555,0
+Curved strata (synthetic),cont_w1_iso,4,0.01611936417955048,0.2356871469095726,0
+Curved strata (synthetic),cont_w1_iso,8,0.012285725134448214,0.7106019706530231,0
+Curved strata (synthetic),cont_w1_iso,16,0.010498698494992503,2.4514318144451406,0
+Collagen-like fibers (synthetic),cont_w1,2,0.7618823149020465,,174
+Collagen-like fibers (synthetic),cont_w1,4,0.5169871098181454,,53
+Collagen-like fibers (synthetic),cont_w1,8,0.4061004059277835,,0
+Collagen-like fibers (synthetic),cont_w1,16,0.3105590474339327,,0
+Collagen-like fibers (synthetic),cont_w1_iso,2,0.5621101663910391,,176
+Collagen-like fibers (synthetic),cont_w1_iso,4,0.282911983034316,,57
+Collagen-like fibers (synthetic),cont_w1_iso,8,0.19547810604543844,,0
+Collagen-like fibers (synthetic),cont_w1_iso,16,0.14541909435912145,,0
+Leaf veins (synthetic),cont_w1,2,0.4973245609944139,,64
+Leaf veins (synthetic),cont_w1,4,0.46098714452948586,,62
+Leaf veins (synthetic),cont_w1,8,0.44250757487926357,,26
+Leaf veins (synthetic),cont_w1,16,0.44936833359362655,,4
+Leaf veins (synthetic),cont_w1_iso,2,0.18661495606401707,,64
+Leaf veins (synthetic),cont_w1_iso,4,0.09801158497409033,,62
+Leaf veins (synthetic),cont_w1_iso,8,0.045233283236620826,,26
+Leaf veins (synthetic),cont_w1_iso,16,0.04961743715151695,,4
+Wood grain (synthetic),cont_w1,2,0.2091635981144401,,33
+Wood grain (synthetic),cont_w1,4,0.16987272809270593,,14
+Wood grain (synthetic),cont_w1,8,0.13105378465789091,,0
+Wood grain (synthetic),cont_w1,16,0.08252153610889994,,0
+Wood grain (synthetic),cont_w1_iso,2,0.16621257154300514,,33
+Wood grain (synthetic),cont_w1_iso,4,0.12308348486172914,,14
+Wood grain (synthetic),cont_w1_iso,8,0.07058089727912056,,0
+Wood grain (synthetic),cont_w1_iso,16,0.034310683674631776,,0
+Textile weave (synthetic),cont_w1,2,0.3282166012716466,,629
+Textile weave (synthetic),cont_w1,4,0.17237185455318751,,611
+Textile weave (synthetic),cont_w1,8,0.43290224501703023,,233
+Textile weave (synthetic),cont_w1,16,0.7903696625486998,,29
+Textile weave (synthetic),cont_w1_iso,2,0.29600859303298765,,629
+Textile weave (synthetic),cont_w1_iso,4,0.16379652491102217,,611
+Textile weave (synthetic),cont_w1_iso,8,0.40887134841928013,,233
+Textile weave (synthetic),cont_w1_iso,16,0.7230995409049692,,29
+Building array (synthetic),cont_w1,2,1.1634810520388286,,314
+Building array (synthetic),cont_w1,4,0.7892843850089253,,97
+Building array (synthetic),cont_w1,8,0.7763837481454439,,54
+Building array (synthetic),cont_w1,16,0.6899263333374792,,9
+Building array (synthetic),cont_w1_iso,2,0.7028787516603356,,400
+Building array (synthetic),cont_w1_iso,4,0.30298399263203607,,97
+Building array (synthetic),cont_w1_iso,8,0.2507276460123509,,52
+Building array (synthetic),cont_w1_iso,16,0.18483043500458987,,8
+CC0 brick wall,cont_w1,2,1.0081250459210993,,211
+CC0 brick wall,cont_w1,4,0.9848539083841551,,198
+CC0 brick wall,cont_w1,8,0.9983767289534269,,14
+CC0 brick wall,cont_w1,16,1.0044701549364998,,0
+CC0 brick wall,cont_w1_iso,2,0.272066029102599,,211
+CC0 brick wall,cont_w1_iso,4,0.14639593855645971,,199
+CC0 brick wall,cont_w1_iso,8,0.09836673340767604,,16
+CC0 brick wall,cont_w1_iso,16,0.0864054662976103,,0
+CC0 retina vessel contrast,cont_w1,2,0.8203057705773548,,169
+CC0 retina vessel contrast,cont_w1,4,0.7216217749954206,,92
+CC0 retina vessel contrast,cont_w1,8,0.6253262783243456,,37
+CC0 retina vessel contrast,cont_w1,16,0.4460360591878218,,4
+CC0 retina vessel contrast,cont_w1_iso,2,0.3765696758831341,,173
+CC0 retina vessel contrast,cont_w1_iso,4,0.20388412429919753,,100
+CC0 retina vessel contrast,cont_w1_iso,8,0.15224880881755018,,35
+CC0 retina vessel contrast,cont_w1_iso,16,0.1116150480303966,,4
+CC0 grass texture,cont_w1,2,1.6663086141638077,,1007
+CC0 grass texture,cont_w1,4,1.382755859060643,,333
+CC0 grass texture,cont_w1,8,1.4542137891376012,,60
+CC0 grass texture,cont_w1,16,1.5470130132973712,,25
+CC0 grass texture,cont_w1_iso,2,1.6341746411211338,,1015
+CC0 grass texture,cont_w1_iso,4,1.3047246952068707,,335
+CC0 grass texture,cont_w1_iso,8,1.4443466716336624,,62
+CC0 grass texture,cont_w1_iso,16,1.585212779647678,,26

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Physics-Based Geometric Image Analysis (PBGIA): code, data and manuscript sources"
+type: software
+authors:
+  - family-names: Won
+    given-names: Changyeon
+    affiliation: "Department of Physics, Kyung Hee University, Seoul, Republic of Korea"
+    email: cywon@khu.ac.kr
+    orcid: "https://orcid.org/0000-0001-5987-7411"
+  - family-names: Kwon
+    given-names: Hee Young
+    orcid: "https://orcid.org/0000-0002-8158-4110"
+  - family-names: Yoo
+    given-names: Suhwan
+    affiliation: "Department of Physics, Kyung Hee University, Seoul, Republic of Korea"
+    orcid: "https://orcid.org/0009-0005-9301-7390"
+version: 0.1.0
+date-released: 2026-12-01
+doi: 10.5281/zenodo.24706820
+license: MIT
+repository-code: "https://github.com/cywon-commits/Physics-Based-Geometric-Image-Analysis"
+keywords:
+  - image analysis
+  - spin texture
+  - total variation
+  - topological defects
+  - Euler characteristic
